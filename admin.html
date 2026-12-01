@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SUSAMÁ® — Admin · Invitee Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=3" />
+</head>
+
+<body>
+
+  <!-- ═══ LOCK SCREEN ═══ -->
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-mono">S</div>
+      <h1 class="lock-title">SUSAMÁ<sup>®</sup> Admin</h1>
+      <p class="lock-sub">Invitee Management Panel</p>
+      <form id="lock-form" novalidate>
+        <input class="lock-input" id="lock-pass" type="password" placeholder="Enter admin password" autocomplete="current-password" />
+        <p class="lock-error" id="lock-error" hidden>Incorrect password. Try again.</p>
+        <button class="lock-btn" type="submit">Unlock Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ ADMIN PANEL ═══ -->
+  <div class="admin-wrap" id="admin-wrap" hidden>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-mono">S</span>
+        <div>
+          <span class="sidebar-title">SUSAMÁ<sup>®</sup></span>
+          <span class="sidebar-sub">Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="snav-item active" data-view="invitees">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Invitees
+        </a>
+        <a href="#" class="snav-item" data-view="public">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 10h15M10 2.5a11 11 0 0 1 0 15M10 2.5a11 11 0 0 0 0 15" stroke="currentColor" stroke-width="1.3"/></svg>
+          Public RSVPs
+        </a>
+        <a href="#" class="snav-item" data-view="stats">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="10" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="8" y="6" width="4" height="12" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="14" y="2" width="4" height="16" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
+          Stats
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-logout" id="logout-btn" type="button">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main">
+
+      <!-- ── Invitees View ── -->
+      <section class="view active" id="view-invitees">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Invitees</h2>
+            <p class="view-sub">Create and manage custom invitation links</p>
+          </div>
+          <button class="btn-primary" id="open-add-btn" type="button">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Add Invitee
+          </button>
+        </div>
+
+        <!-- Add invitee form -->
+        <div class="add-panel" id="add-panel" hidden>
+          <div class="add-panel-inner">
+            <h3 class="add-panel-title">New Invitee</h3>
+            <form id="add-form" novalidate>
+              <div class="add-row">
+                <div class="field">
+                  <label class="field-label" for="a-name">Full Name <span>*</span></label>
+                  <input class="field-input" id="a-name" type="text" placeholder="e.g. Amaya Perera" required />
+                </div>
+                <div class="field">
+                  <label class="field-label">Category <span>*</span></label>
+                  <div class="cat-toggle">
+                    <label class="cat-opt">
+                      <input type="radio" name="category" value="VIP" checked />
+                      <span class="cat-pill vip">VIP</span>
+                    </label>
+                    <label class="cat-opt">
+                      <input type="radio" name="category" value="General" />
+                      <span class="cat-pill gen">General</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="add-actions">
+                <button class="btn-primary" id="add-submit-btn" type="submit">Create &amp; Generate Link</button>
+                <button class="btn-ghost" id="cancel-add-btn" type="button">Cancel</button>
+              </div>
+              <p class="field-error" id="add-error" hidden></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Toast generated link -->
+        <div class="link-toast" id="link-toast" hidden>
+          <div class="link-toast-inner">
+            <span class="link-toast-label">✓ Invite link generated</span>
+            <input class="link-toast-url" id="link-toast-url" type="text" readonly />
+            <button class="btn-copy" id="link-toast-copy" type="button">Copy</button>
+          </div>
+        </div>
+
+        <!-- Summary bar -->
+        <div class="summary-bar" id="summary-bar">
+          <span id="stat-total">— invitees</span>
+          <span class="stat-sep">·</span>
+          <span id="stat-vip">— VIP</span>
+          <span class="stat-sep">·</span>
+          <span id="stat-gen">— General</span>
+          <span class="stat-sep">·</span>
+          <span id="stat-accepted"><span class="dot dot-green"></span>— accepted</span>
+          <span class="stat-sep">·</span>
+          <span id="stat-pending"><span class="dot dot-orange"></span>— pending</span>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+          <input class="filter-search" id="filter-search" type="search" placeholder="Search by name…" />
+          <select class="filter-sel" id="filter-cat">
+            <option value="">All</option>
+            <option value="VIP">VIP only</option>
+            <option value="General">General only</option>
+          </select>
+          <select class="filter-sel" id="filter-rsvp">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Accepted</option>
+            <option value="declined">Declined</option>
+          </select>
+        </div>
+
+        <!-- Invitees list -->
+        <div class="record-list" id="inv-list">
+          <div class="record-empty">Loading invitees…</div>
+        </div>
+      </section>
+
+      <!-- ── Public RSVPs View ── -->
+      <section class="view" id="view-public">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Public RSVPs</h2>
+            <p class="view-sub">Responses submitted via the open/shared invitation link</p>
+          </div>
+          <button class="btn-primary" id="copy-public-url-btn" type="button">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.5"/></svg>
+            Copy Public URL
+          </button>
+        </div>
+
+        <div class="summary-bar" id="pub-summary-bar">
+          <span id="pub-total">— responses</span>
+          <span class="stat-sep">·</span>
+          <span id="pub-accepted"><span class="dot dot-green"></span>— accepted</span>
+          <span class="stat-sep">·</span>
+          <span id="pub-declined">— declined</span>
+        </div>
+
+        <div class="filter-bar">
+          <input class="filter-search" id="pub-filter-search" type="search" placeholder="Search by name or email…" />
+          <select class="filter-sel" id="pub-filter-rsvp">
+            <option value="">All statuses</option>
+            <option value="accepted">Accepted</option>
+            <option value="declined">Declined</option>
+          </select>
+        </div>
+
+        <!-- Public RSVPs list -->
+        <div class="record-list" id="pub-list">
+          <div class="record-empty">Loading public RSVPs…</div>
+        </div>
+      </section>
+
+      <!-- ── Stats View ── -->
+      <section class="view" id="view-stats">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Response Stats</h2>
+            <p class="view-sub">Live RSVP summary for the launch</p>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <div class="stat-card stat-card--sm">
+            <span class="stat-num accent-green" id="sg-headcount">—</span>
+            <span class="stat-nm">Expected Head Count (Accepted Invitees + Accepted Public)</span>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <h3 class="stats-sec-title">Invitees</h3>
+          <div class="stats-grid stats-grid--compact">
+            <div class="stat-card stat-card--sm">
+              <span class="stat-num" id="sg-vip">—</span>
+              <span class="stat-nm">VIP</span>
+            </div>
+            <div class="stat-card stat-card--sm">
+              <span class="stat-num" id="sg-gen">—</span>
+              <span class="stat-nm">General</span>
+            </div>
+            <div class="stat-card stat-card--sm">
+              <span class="stat-num accent-green" id="sg-accepted">—</span>
+              <span class="stat-nm">Accepted</span>
+            </div>
+            <div class="stat-card stat-card--sm">
+              <span class="stat-num accent-orange" id="sg-pending">—</span>
+              <span class="stat-nm">Pending</span>
+            </div>
+            <div class="stat-card stat-card--sm">
+              <span class="stat-num accent-red" id="sg-declined">—</span>
+              <span class="stat-nm">Declined</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <h3 class="stats-sec-title">Public</h3>
+          <div class="stats-grid stats-grid--compact">
+            <div class="stat-card stat-card--sm">
+              <span class="stat-num accent-green" id="sg-pub-accepted">—</span>
+              <span class="stat-nm">Accepted</span>
+            </div>
+            <div class="stat-card stat-card--sm">
+              <span class="stat-num accent-red" id="sg-pub-declined">—</span>
+              <span class="stat-nm">Declined</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /admin-wrap -->
+
+  <!-- TOAST -->
+  <div class="a-toast" id="a-toast" role="status"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+
+</html>

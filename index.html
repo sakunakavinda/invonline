@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="description" content="You are cordially invited to the grand launch of SUSAMÁ® Hair Care." />
+  <title>SUSAMÁ® — Grand Launch Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+
+  <!-- ═══════════════════════════════════════
+       SPLASH / COVER SCREEN
+  ═══════════════════════════════════════ -->
+  <div class="splash" id="splash">
+    <div class="splash-noise" aria-hidden="true"></div>
+    <div class="splash-rings" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="splash-inner">
+      <div class="splash-mono" aria-hidden="true">S</div>
+      <div class="splash-brand-wrap">
+        <span class="splash-brand" id="splash-brand" aria-label="SUSAMÁ Hair Care"></span>
+      </div>
+      <div class="splash-rule" aria-hidden="true"></div>
+      <p class="splash-sub">HAIR CARE · GRAND LAUNCH INVITATION</p>
+      <button class="splash-btn" id="splash-btn" type="button" aria-label="Enter invitation">
+        <span class="splash-btn-text">ENTER</span>
+        <span class="splash-btn-arrow" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="splash-corner-tl" aria-hidden="true"></div>
+    <div class="splash-corner-br" aria-hidden="true"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MAIN SITE
+  ═══════════════════════════════════════ -->
+  <div class="site" id="site">
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+      <a href="#hero" class="nav-logo" aria-label="SUSAMÁ Hair Care home">
+        <span class="nav-mono">S</span>
+        <span class="nav-name">SUSAMÁ<sup>®</sup></span>
+      </a>
+      <div class="nav-links">
+        <a href="#details" class="nav-link" data-magnetic>Details</a>
+        <a href="#rsvp" class="nav-cta" data-magnetic>
+          <span>RSVP</span>
+          <svg viewBox="0 0 14 14" fill="none">
+            <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="hero">
+      <!-- Left — editorial copy -->
+      <div class="hero-copy">
+        <div class="hero-eyebrow" data-reveal="fade-up" data-delay="0">
+          <span class="eyebrow-line"></span>
+          <span>YOU ARE CORDIALLY INVITED</span>
+        </div>
+
+        <p class="hero-greeting" id="hero-invitee-greeting" hidden></p>
+
+        <h1 class="hero-headline">
+          <span class="line-mask" data-reveal="line" data-delay="80">
+            <span class="line-inner">Grand</span>
+          </span>
+          <span class="line-mask line-orange" data-reveal="line" data-delay="180">
+            <span class="line-inner"><em>Launch.</em></span>
+          </span>
+        </h1>
+
+        <p class="hero-desc" data-reveal="fade-up" data-delay="320">
+          Something radiant is arriving. Join us as we unveil
+          <strong>SUSAMÁ® Hair Care</strong> — a world of botanical
+          luxury and luminous curls crafted for you.
+        </p>
+
+        <div class="hero-stats" data-reveal="fade-up" data-delay="440">
+          <div class="stat">
+            <span class="stat-val" id="hero-date">07 December</span>
+            <span class="stat-lbl">Monday · 2026</span>
+          </div>
+          <div class="stat-sep" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-val" id="hero-time">6:30 PM</span>
+            <span class="stat-lbl" id="hero-venue-short">The Splendour Grand Hotel</span>
+          </div>
+        </div>
+
+        <div class="hero-actions" data-reveal="fade-up" data-delay="560">
+          <a href="#rsvp" class="btn-primary" data-magnetic>
+            Confirm Your Presence
+          </a>
+          <button class="btn-ghost" id="hero-cal-btn" data-magnetic type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.3" />
+              <path d="M2 8h16M6 2v4M14 2v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+            Save to Calendar
+          </button>
+        </div>
+      </div>
+
+      <!-- Right — image with parallax -->
+      <div class="hero-visual">
+        <div class="hero-img-wrap" id="hero-img-wrap">
+          <img src="assets/susama-campaign.jpg"
+            alt="SUSAMÁ® Hair Care launch portrait — luminous curls, ivory blazer, golden S emblem" class="hero-img"
+            id="hero-img" loading="eager" />
+          <div class="hero-img-overlay" aria-hidden="true"></div>
+          <div class="hero-img-caption">
+            <span class="caption-label">Debut Campaign</span>
+            <span class="caption-sep">·</span>
+            <span>Winter 2026</span>
+          </div>
+        </div>
+        <div class="hero-deco-line" aria-hidden="true"></div>
+        <div class="hero-deco-num" aria-hidden="true">01</div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT STRIP ═══ -->
+    <div class="about-strip">
+      <div class="about-strip-track" id="strip-track" aria-hidden="true">
+        <span>THE GRAND LAUNCH OF SUSAMÁ®</span>
+        <span class="strip-diamond">◆</span>
+        <span>DECEMBER 7, 2026</span>
+        <span class="strip-diamond">◆</span>
+        <span>LUXURY HAIR CARE</span>
+        <span class="strip-diamond">◆</span>
+        <span>BOTANICAL BEAUTY</span>
+        <span class="strip-diamond">◆</span>
+        <span>THE GRAND LAUNCH OF SUSAMÁ®</span>
+        <span class="strip-diamond">◆</span>
+        <span>DECEMBER 7, 2026</span>
+        <span class="strip-diamond">◆</span>
+        <span>LUXURY HAIR CARE</span>
+        <span class="strip-diamond">◆</span>
+        <span>BOTANICAL BEAUT</span>
+        <span class="strip-diamond">◆</span>
+      </div>
+    </div>
+
+    <!-- ═══ WELCOME ═══ -->
+    <section class="welcome" id="welcome">
+      <div class="welcome-bg" aria-hidden="true"></div>
+      <div class="welcome-inner">
+        <span class="welcome-label" data-reveal="fade-up">A NEW ERA BEGINS</span>
+        <h2 class="welcome-heading" data-reveal="clip-up">
+          Beautiful hair begins<br>with the right <em>ritual.</em>
+        </h2>
+        <p class="welcome-text" data-reveal="fade-up" data-delay="200">
+          With hearts full of excitement, we warmly invite you to share in the launch of
+          SUSAMÁ® Hair Care. Your presence would make this golden evening unforgettable.
+        </p>
+        <div class="welcome-ornament" aria-hidden="true">
+          <span></span><span class="orn-diamond">◆</span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ DETAILS ═══ -->
+    <section class="details-section" id="details">
+      <div class="details-left" data-reveal="fade-right">
+        <span class="section-eyebrow">MARK YOUR CALENDAR</span>
+        <h2 class="details-heading">
+          Save the<br><em>golden</em><br>date.
+        </h2>
+        <p class="details-desc">
+          A magnificent evening to discover something beautiful, celebrate in style,
+          and witness the debut of a brand crafted with love.
+        </p>
+      </div>
+
+      <div class="details-card" id="details-card" data-reveal="fade-left" data-tilt>
+        <div class="card-inner">
+          <div class="card-header">THE GRAND LAUNCH OF SUSAMÁ® HAIR CARE</div>
+          <div class="card-date">
+            <span class="card-day" id="card-day">07</span>
+            <div class="card-month-wrap">
+              <span class="card-month">DECEMBER</span>
+              <span class="card-year">2026</span>
+            </div>
+          </div>
+          <div class="card-rule"></div>
+          <div class="card-rows">
+            <div class="card-row">
+              <span>Day</span>
+              <span id="card-day-name">Monday</span>
+            </div>
+            <div class="card-row">
+              <span>Venue</span>
+              <span id="card-venue">
+                <a href="https://maps.app.goo.gl/CKC8pH6NLKBLZMmMA?g_st=iw" target="_blank" rel="noopener noreferrer"
+                  class="venue-inline-link">The Splendour Grand Hotel, First Floor ↗</a>
+              </span>
+            </div>
+            <div class="card-row">
+              <span>Opening</span>
+              <span id="card-time"><strong>6:30 PM</strong> · 7 December</span>
+            </div>
+
+          </div>
+          <div class="card-footer">We'd love to see you there ♡</div>
+          <div class="card-shine" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="details-map-wrap" data-reveal="fade-up">
+        <div class="map-card map-card--bottom">
+          <div class="map-card-top">
+            <span class="map-pin-label">📍 THE SPLENDOUR GRAND HOTEL · NO 48/D KONDURAWA, POLGASOWITA,
+              PILIYANDALA</span>
+            <a href="https://maps.app.goo.gl/CKC8pH6NLKBLZMmMA?g_st=iw" target="_blank" rel="noopener noreferrer"
+              class="venue-inline-link map-open-link">Open in Google Maps ↗</a>
+          </div>
+          <div class="map-embed-wrap">
+            <iframe title="The Splendour Grand Hotel — Google Map"
+              src="https://www.google.com/maps?q=The+Splendour+Grand+Hotel,+No+48/D+Kondurawa+Polgasowita,+Piliyandala&amp;z=16&amp;output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ COUNTDOWN ═══ -->
+    <section class="countdown-section" id="countdown-section">
+      <div class="countdown-bg" aria-hidden="true"></div>
+      <div class="countdown-label" data-reveal="fade-up">COUNTING DOWN THE MOMENTS</div>
+      <h2 class="countdown-heading" data-reveal="clip-up">Almost time<br>to <em>shine.</em></h2>
+      <div class="countdown-wrap" id="countdown" data-target="2026-12-07T18:30:00" aria-live="off">
+        <div class="cd-block" data-reveal="scale-in" data-delay="0">
+          <div class="cd-drum-wrap">
+            <div class="cd-drum" id="drum-days"><span>00</span></div>
+          </div>
+          <span class="cd-label">DAYS</span>
+        </div>
+        <div class="cd-sep" data-reveal="fade-up" data-delay="80" aria-hidden="true">:</div>
+        <div class="cd-block" data-reveal="scale-in" data-delay="100">
+          <div class="cd-drum-wrap">
+            <div class="cd-drum" id="drum-hours"><span>00</span></div>
+          </div>
+          <span class="cd-label">HRS</span>
+        </div>
+        <div class="cd-sep" data-reveal="fade-up" data-delay="160" aria-hidden="true">:</div>
+        <div class="cd-block" data-reveal="scale-in" data-delay="200">
+          <div class="cd-drum-wrap">
+            <div class="cd-drum" id="drum-mins"><span>00</span></div>
+          </div>
+          <span class="cd-label">MIN</span>
+        </div>
+        <div class="cd-sep" data-reveal="fade-up" data-delay="240" aria-hidden="true">:</div>
+        <div class="cd-block" data-reveal="scale-in" data-delay="300">
+          <div class="cd-drum-wrap">
+            <div class="cd-drum" id="drum-secs"><span>00</span></div>
+          </div>
+          <span class="cd-label">SEC</span>
+        </div>
+      </div>
+      <p class="countdown-note" data-reveal="fade-up" data-delay="400">6:30 PM · THE SPLENDOUR GRAND HOTEL · DECEMBER 7,
+        2026</p>
+    </section>
+
+    <!-- ═══ RSVP ═══ -->
+    <section class="rsvp-section" id="rsvp">
+      <div class="rsvp-deco-circle" aria-hidden="true"></div>
+      <div class="rsvp-deco-circle rsvp-deco-circle--2" aria-hidden="true"></div>
+
+      <div class="rsvp-left" data-reveal="fade-right">
+        <span class="section-eyebrow">KINDLY RESPOND</span>
+        <h2 class="rsvp-heading">Will you join<br>our <em>celebration?</em></h2>
+        <p class="rsvp-desc">
+          It would mean so much to celebrate this beautiful beginning with you.
+          Please confirm your attendance by <strong>December 6, 2026</strong>.
+        </p>
+        <button class="btn-share" id="share-btn" data-magnetic type="button">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="15" cy="4" r="2" stroke="currentColor" stroke-width="1.3" />
+            <circle cx="15" cy="16" r="2" stroke="currentColor" stroke-width="1.3" />
+            <circle cx="4" cy="10" r="2" stroke="currentColor" stroke-width="1.3" />
+            <path d="M13.1 5.07l-7.2 3.86M5.9 11.07l7.2 3.86" stroke="currentColor" stroke-width="1.3"
+              stroke-linecap="round" />
+          </svg>
+          <span id="share-label">Share This Invitation</span>
+        </button>
+      </div>
+
+      <div class="rsvp-right" data-reveal="fade-left">
+        <div class="rsvp-panel" id="rsvp-panel">
+          <div class="rsvp-panel-top">
+            <span class="rsvp-live">
+              <span class="live-dot" aria-hidden="true"></span>
+              RSVP OPEN
+            </span>
+            <span class="rsvp-deadline">Closes Dec 6</span>
+          </div>
+
+          <!-- Choice view -->
+          <div id="rsvp-choices-view">
+            <p class="rsvp-panel-intro">Select your response to open the form</p>
+            <div class="choice-cards">
+              <button class="choice-card accept-card" type="button" data-rsvp="ACCEPTED">
+                <div class="choice-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="choice-text">
+                  <strong>Joyfully Accept</strong>
+                  <small>I'd love to be there</small>
+                </div>
+                <div class="choice-arrow" aria-hidden="true">→</div>
+              </button>
+              <button class="choice-card decline-card" type="button" data-rsvp="DECLINED">
+                <div class="choice-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21C12 21 4 16 4 10a8 8 0 0 1 16 0c0 6-8 11-8 11z" stroke="currentColor"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="choice-text">
+                  <strong>Regretfully Decline</strong>
+                  <small>Sorry, I can't make it</small>
+                </div>
+                <div class="choice-arrow" aria-hidden="true">→</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Form view (hidden initially) -->
+          <div id="rsvp-form-view" hidden>
+            <button class="form-back" id="form-back" type="button">← Back</button>
+            <form id="rsvp-form" novalidate>
+              <div class="field">
+                <label class="field-label" for="f-name">Full Name <span>*</span></label>
+                <input class="field-input" id="f-name" name="name" type="text" placeholder="Your name" required
+                  autocomplete="name" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-email">Email Address <span>*</span></label>
+                <input class="field-input" id="f-email" name="email" type="email" placeholder="you@example.com" required
+                  autocomplete="email" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="f-guests">Number of Attendees <span class="opt">(including you)</span></label>
+                  <input class="field-input" id="f-guests" name="guests" type="number" min="1" max="10" value="1" />
+                </div>
+                <div class="field" id="f-hair-wrap">
+
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-note">Warm Wishes <span class="opt">(optional)</span></label>
+                <textarea class="field-input" id="f-note" name="notes" rows="2"
+                  placeholder="Leave a note for the team..."></textarea>
+              </div>
+              <p class="field-error" id="f-error" role="alert" hidden></p>
+              <button class="btn-submit" id="f-submit" type="submit">
+                <span id="f-submit-label">Confirm My RSVP</span>
+                <svg viewBox="0 0 20 14" fill="none" aria-hidden="true">
+                  <path d="M1 7h18M13 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Success view -->
+          <div id="rsvp-success-view" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" />
+                <path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="success-title" id="success-title">You're on the list!</h3>
+            <p class="success-msg" id="success-msg">Thank you for responding. We look forward to welcoming you.</p>
+            <div class="pass-chip" id="pass-chip">
+              <span class="pass-label">Pass Code</span>
+              <strong class="pass-code" id="pass-code">SSM-0000</strong>
+            </div>
+            <button class="btn-ghost-sm" id="edit-rsvp" type="button">Edit Response</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CLOSING ═══ -->
+    <section class="closing" id="closing">
+      <div class="closing-texture" aria-hidden="true"></div>
+      <div class="closing-rings" aria-hidden="true"><span></span><span></span></div>
+      <div class="closing-content" data-reveal="fade-up">
+        <div class="closing-mono" aria-hidden="true">S</div>
+        <p class="closing-eyebrow">A PERSONAL INVITATION FROM</p>
+        <h2 class="closing-title">See you at<br>the launch.</h2>
+        <p class="closing-meta" id="closing-meta">07 DECEMBER 2026 · 6:30 PM<br>Bring your smile. We'll take care of the
+          rest.</p>
+        <div class="closing-actions">
+          <button class="btn-closing-primary" id="closing-share" data-magnetic type="button">Share Invitation</button>
+          <button class="btn-closing-outline" id="closing-cal" data-magnetic type="button">Save to Calendar</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /site -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>SUSAMÁ® HAIR CARE · GRAND LAUNCH 2026</span>
+    <span class="footer-sep">◆</span>
+    <span>CRAFTED WITH LOVE</span>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
